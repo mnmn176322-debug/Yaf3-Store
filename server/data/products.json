@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "بوست شهر",
+    "tag": "الأكثر طلبًا",
+    "description": "خيار رقمي سريع للأعضاء الذين يريدون تفعيلًا مباشرًا ومتابعة واضحة.",
+    "price": 6,
+    "image": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80",
+    "accent": "#ff3b30"
+  },
+  {
+    "id": 2,
+    "name": "باقة 14 يوم",
+    "tag": "قيمة أعلى",
+    "description": "باقة مرتبة للاستخدام اليومي مع تعليمات وصول مختصرة ودعم تذكرة.",
+    "price": 14.6,
+    "image": "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80",
+    "accent": "#f5f5f2"
+  },
+  {
+    "id": 3,
+    "name": "VIP Drop",
+    "tag": "جديد",
+    "description": "إصدار محدود لمحبي العروض الخاصة والطلبات ذات الأولوية.",
+    "price": 22,
+    "image": "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=900&q=80",
+    "accent": "#ff3b30"
+  }
+]

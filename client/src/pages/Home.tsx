@@ -13,7 +13,20 @@ const ADMIN_PASSWORD = "yaf3.store.password510";
 const rate = 0.205;
 
 export default function Home() {
-  const [products, setProducts] = useState<Product[]>(() => { try { return JSON.parse(localStorage.getItem("yaf3-products") || "null") || seed; } catch { return seed; } });
+  const [products, setProducts] = useState<Product[]>(seed);
+  const [loaded, setLoaded] = useState(false);
+
+  // Load shared products from server
+  if (typeof window !== "undefined" && !(window as any).__yaf3_products_loading) {
+    (window as any).__yaf3_products_loading = true;
+    fetch("/api/products")
+      .then(r => r.json())
+      .then((data) => {
+        if (Array.isArray(data) && data.length) setProducts(data);
+        setLoaded(true);
+      })
+      .catch(() => setLoaded(true));
+  }
   const [selected, setSelected] = useState<Product | null>(null);
   const [checkout, setCheckout] = useState<Product | null>(null);
   const [admin, setAdmin] = useState(false);
@@ -29,7 +42,14 @@ export default function Home() {
   const [emailBody, setEmailBody] = useState("");
   const [emailCopied, setEmailCopied] = useState(false);
 
-  const persist = (items: Product[]) => { setProducts(items); localStorage.setItem("yaf3-products", JSON.stringify(items)); };
+  const persist = (items: Product[]) => {
+    setProducts(items);
+    fetch("/api/products", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(items),
+    }).catch(() => {});
+  };
   const nextInvoiceNumber = () => {
     const key = "yaf3-invoice-counter";
     const current = Number(localStorage.getItem(key) || "0") + 1;

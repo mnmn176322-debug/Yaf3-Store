@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import "dotenv/config";
 import express from "express";
 import { createServer } from "http";
@@ -15,6 +17,24 @@ async function startServer() {
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
+
+  const productsPath = path.join(process.cwd(), "server", "data", "products.json");
+  const readProducts = () => {
+    try { return JSON.parse(fs.readFileSync(productsPath, "utf8")); } catch { return []; }
+  };
+  const writeProducts = (items: any[]) => {
+    fs.mkdirSync(path.dirname(productsPath), { recursive: true });
+    fs.writeFileSync(productsPath, JSON.stringify(items, null, 2));
+  };
+  app.get("/api/products", (_req, res) => {
+    res.json(readProducts());
+  });
+  app.post("/api/products", (req, res) => {
+    const items = Array.isArray(req.body) ? req.body : [];
+    writeProducts(items);
+    res.json({ ok: true, count: items.length });
+  });
+
   app.get("/api/platform/config.js", (_req, res) => {
     res.set("Cache-Control", "no-store").type("application/javascript").send(publicPlatformScript());
   });
